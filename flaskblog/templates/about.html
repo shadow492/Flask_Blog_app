@@ -1,4 +1,23 @@
 {% extends "layout.html" %}
 {% block content %}
-    <h1>About page</h1>
+    <div class="content-section">
+        <h1 class="border-bottom pb-2 mb-3">About Micro News</h1>
+        <p>
+            <strong>Micro News</strong> is a community-driven blog platform where anyone can share their thoughts,
+            stories, and ideas with the world. Whether you're writing about technology, culture, daily life,
+            or anything in between — this is your space.
+        </p>
+        <p>
+            Users can register for a free account, publish posts, and manage their content all in one place.
+        </p>
+        <h5 class="mt-4">Built With</h5>
+        <ul>
+            <li>Python &amp; Flask — backend framework</li>
+            <li>SQLAlchemy — database ORM (SQLite)</li>
+            <li>Flask-Login — user authentication</li>
+            <li>Flask-Mail — password reset emails</li>
+            <li>Bootstrap 4 — responsive frontend</li>
+            <li>Jinja2 — HTML templating</li>
+        </ul>
+    </div>
 {% endblock content %}
