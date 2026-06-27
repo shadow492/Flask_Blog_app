@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+    {% for post in posts.items %}
+        <article class="post-card">
+            <div class="post-card-header">
+                <img class="rounded-circle post-author-img" src="{{ url_for('static', filename='profile_pics/' + post.author.image_file) }}" alt="Profile Picture">
+                <div>
+                    <a class="post-author-name" href="{{ url_for('users.user_posts', username=post.author.username) }}">{{ post.author.username }}</a>
+                    <span class="post-date">{{ post.date_posted.strftime('%B %d, %Y') }}</span>
+                </div>
+            </div>
+            <h2 class="post-title">
+                <a href="{{ url_for('posts.post', post_id=post.id) }}">{{ post.title }}</a>
+            </h2>
+            <p class="post-excerpt">{{ post.content[:220] }}{% if post.content|length > 220 %}…{% endif %}</p>
+            <div class="post-footer">
+                {% if current_user.is_authenticated %}
+                    <form action="{{ url_for('posts.like_post', post_id=post.id) }}" method="POST" class="d-inline">
+                        <button type="submit" class="like-btn {% if post.is_liked_by(current_user) %}liked{% endif %}">
+                            &#9829; {{ post.like_count() }} {% if post.is_liked_by(current_user) %}Liked{% else %}Like{% endif %}
+                        </button>
+                    </form>
+                {% else %}
+                    <span class="like-count">&#9829; {{ post.like_count() }}</span>
+                {% endif %}
+                <a href="{{ url_for('posts.post', post_id=post.id) }}" class="read-more-link">Read more &rarr;</a>
+            </div>
+        </article>
+    {% endfor %}
+
+    <div class="pagination-row">
+        {% for page_num in posts.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+            {% if page_num %}
+                {% if posts.page == page_num %}
+                    <a href="{{ url_for('main.home', page=page_num) }}" class="btn btn-info mb-4">{{ page_num }}</a>
+                {% else %}
+                    <a href="{{ url_for('main.home', page=page_num) }}" class="btn btn-outline-info mb-4">{{ page_num }}</a>
+                {% endif %}
+            {% else %}
+                <span class="mb-4 px-1">…</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endblock content %}

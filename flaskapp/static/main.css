@@ -1,0 +1,249 @@
+/* ── Base ──────────────────────────────────────────────── */
+body {
+    background: #f0f2f5;
+    color: #2d2d2d;
+    margin-top: 5rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 0.97rem;
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #1a1a2e;
+    font-weight: 700;
+}
+
+a {
+    color: #1a73e8;
+}
+
+a:hover {
+    color: #0d5bba;
+    text-decoration: none;
+}
+
+/* ── Navbar ────────────────────────────────────────────── */
+.bg-steel {
+    background-color: #1a1a2e;
+}
+
+.site-header .navbar-brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff !important;
+}
+
+.site-header .navbar-nav .nav-link {
+    color: #b0b8c8;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.site-header .navbar-nav .nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header .navbar-nav .nav-link.active {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ── Post Cards ────────────────────────────────────────── */
+.post-card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.25rem;
+    transition: box-shadow 0.2s;
+}
+
+.post-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.post-card.post-detail {
+    padding: 2rem 2.2rem;
+}
+
+.post-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.post-author-img {
+    height: 44px;
+    width: 44px;
+    object-fit: cover;
+    border: 2px solid #e8eaf0;
+}
+
+.post-author-name {
+    font-weight: 600;
+    color: #1a1a2e;
+    display: block;
+    line-height: 1.2;
+}
+
+.post-author-name:hover {
+    color: #1a73e8;
+}
+
+.post-date {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.post-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.post-title a {
+    color: #1a1a2e;
+}
+
+.post-title a:hover {
+    color: #1a73e8;
+}
+
+.post-excerpt {
+    color: #555;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.post-content {
+    white-space: pre-line;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+}
+
+/* ── Post Footer (likes + read more) ──────────────────── */
+.post-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #eef0f4;
+    margin-top: 0.5rem;
+}
+
+.like-btn {
+    background: none;
+    border: 1px solid #d0d4dc;
+    border-radius: 20px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.88rem;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.like-btn:hover {
+    border-color: #e05c5c;
+    color: #e05c5c;
+    background: #fff5f5;
+}
+
+.like-btn.liked {
+    border-color: #e05c5c;
+    color: #e05c5c;
+    background: #fff5f5;
+    font-weight: 600;
+}
+
+.like-count {
+    font-size: 0.88rem;
+    color: #888;
+}
+
+.read-more-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1a73e8;
+    margin-left: auto;
+}
+
+.read-more-link:hover {
+    color: #0d5bba;
+}
+
+/* ── Sidebar ────────────────────────────────────────────── */
+.content-section {
+    background: #ffffff;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    margin-bottom: 1.25rem;
+}
+
+.content-section h5 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #888;
+    margin-bottom: 0.75rem;
+}
+
+.list-group-item {
+    border-left: none;
+    border-right: none;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 0.88rem;
+}
+
+/* ── Account page ───────────────────────────────────────── */
+.article-img {
+    height: 65px;
+    width: 65px;
+    margin-right: 16px;
+}
+
+.article-metadata {
+    padding-bottom: 1px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.article-metadata a:hover {
+    color: #333;
+    text-decoration: none;
+}
+
+.account-img {
+    height: 125px;
+    width: 125px;
+    margin-right: 20px;
+    margin-bottom: 16px;
+}
+
+.account-heading {
+    font-size: 2.5rem;
+}
+
+/* ── Pagination ─────────────────────────────────────────── */
+.pagination-row {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Alert tweaks ───────────────────────────────────────── */
+.alert {
+    border-radius: 8px;
+    font-size: 0.9rem;
+}

@@ -45,6 +45,19 @@ def update_post(post_id):
     return render_template('create_post.html', title = 'Update Post', form = form, legend = 'Update Post')
 
 
+@posts.route("/post/<int:post_id>/like", methods=['POST'])
+@login_required
+def like_post(post_id):
+    post = Post.query.get_or_404(post_id)
+    if post.is_liked_by(current_user):
+        post.liked_by.remove(current_user)
+    else:
+        post.liked_by.append(current_user)
+    db.session.commit()
+    next_page = request.referrer or url_for('posts.post', post_id=post_id)
+    return redirect(next_page)
+
+
 @posts.route("/post/<int:post_id>/delete", methods=['POST'])
 @login_required
 def delete_post(post_id):

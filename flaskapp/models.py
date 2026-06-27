@@ -35,12 +35,25 @@ class User(db.Model, UserMixin):
         return f"User('{self.username}', '{self.email}', '{self.image_file}')"
 
 
+likes = db.Table('likes',
+    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+    db.Column('post_id', db.Integer, db.ForeignKey('post.id'), primary_key=True)
+)
+
+
 class Post(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(100), nullable=False)
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     content = db.Column(db.Text, nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    liked_by = db.relationship('User', secondary=likes, backref='liked_posts', lazy='dynamic')
+
+    def like_count(self):
+        return self.liked_by.count()
+
+    def is_liked_by(self, user):
+        return self.liked_by.filter_by(id=user.id).first() is not None
 
     def __repr__(self):
         return f"Post('{self.title}', '{self.date_posted}')"
